@@ -1,24 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MUHAMMAD BILAL BUTT // THE SYNDICATE</title>
+  <title>Muhammad Bilal Butt | Offensive Security & Penetration Tester</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            mafia: ['Cinzel', 'serif'],
+            sans: ['Inter', 'sans-serif'],
             mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
-            pitch: '#000000',
-            panel: '#070707',
-            crimson: '#DC2626',
-            silver: '#E5E7EB',
+            void: '#09090B',
+            surface: '#111114',
+            elevated: '#18181C',
+            stroke: '#27272A',
+            ash: '#A1A1AA',
+            steel: '#D4D4D8',
+            emerald: '#10B981',
           }
         }
       }
@@ -26,436 +29,492 @@
   </script>
   <style>
     body {
-      background-color: #000000;
-      color: #E5E7EB;
-      overflow-x: hidden;
+      background-color: #09090B;
+      color: #F4F4F5;
+      background-image: radial-gradient(#1F1F23 1px, transparent 1px);
+      background-size: 24px 24px;
     }
-    .noir-box {
-      background: #050505;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      transition: all 0.25s ease;
+    .sec-card {
+      background-color: #111114;
+      border: 1px solid #27272A;
+      transition: border-color 0.2s ease, transform 0.2s ease;
     }
-    .noir-box:hover {
-      border-color: #DC2626;
-      box-shadow: 0 0 25px rgba(220, 38, 38, 0.22);
+    .sec-card:hover {
+      border-color: #52525B;
+      transform: translateY(-2px);
     }
-    .tab-btn-active {
-      background: #DC2626;
-      color: #FFFFFF;
-      border-color: #DC2626;
+    .badge-grey {
+      background-color: #18181C;
+      border: 1px solid #27272A;
+      color: #D4D4D8;
     }
-    ::-webkit-scrollbar { width: 5px; }
-    ::-webkit-scrollbar-track { background: #000000; }
-    ::-webkit-scrollbar-thumb { background: #DC2626; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #09090B; }
+    ::-webkit-scrollbar-thumb { background: #27272A; border-radius: 3px; }
   </style>
 </head>
-<body class="bg-pitch min-h-screen font-mono selection:bg-crimson selection:text-white">
+<body class="font-sans antialiased selection:bg-zinc-700 selection:text-white">
 
-  <!-- TOP MINIMAL SYNDICATE BAR -->
-  <header class="border-b border-white/10 bg-black/95 sticky top-0 z-30">
-    <div class="max-w-6xl mx-auto px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
-      <div class="flex items-center gap-2.5">
-        <span class="w-2 h-2 rounded-full bg-crimson animate-ping"></span>
-        <span class="text-white font-bold tracking-widest">MR-SKULL-CYBER</span>
-        <span class="text-zinc-600">//</span>
-        <span class="text-crimson font-bold">IRONFANG SECURITY</span>
-      </div>
-      <div class="flex items-center gap-5 text-zinc-400">
-        <a href="https://bilal-site-wine.vercel.app/" target="_blank" class="hover:text-crimson transition">AGENCY ↗</a>
-        <a href="https://github.com/Mr-Skull-cyber" target="_blank" class="hover:text-white transition">GITHUB ↗</a>
-        <a href="https://www.linkedin.com/in/m-bilal-butt-b52bb02b0" target="_blank" class="hover:text-white transition">LINKEDIN ↗</a>
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-void/90 backdrop-blur-md border-b border-stroke">
+    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5 font-mono text-sm font-bold tracking-tight text-white">
+        <span class="w-2 h-2 rounded-full bg-emerald animate-pulse"></span>
+        <span>bilal@sec:~$</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-xs font-mono text-ash">
+        <a href="#services" class="hover:text-white transition">01. SERVICES</a>
+        <a href="#experience" class="hover:text-white transition">02. EXPERIENCE</a>
+        <a href="#projects" class="hover:text-white transition">03. RESEARCH & TOOLS</a>
+        <a href="#arsenal" class="hover:text-white transition">04. ARSENAL</a>
+        <a href="#terminal" class="hover:text-white transition">05. SHELL</a>
+      </nav>
+
+      <div class="flex items-center gap-3 font-mono text-xs">
+        <a href="./cv.docx.docx" download="Muhammad_Bilal_Butt_CV.docx" class="px-4 py-2 bg-white text-black font-bold rounded hover:bg-zinc-200 transition">
+          Download CV ↓
+        </a>
       </div>
     </div>
   </header>
 
-  <!-- MAIN CONTENT -->
-  <main class="max-w-6xl mx-auto px-5 py-8 space-y-10">
+  <main class="max-w-6xl mx-auto px-5 py-14 space-y-24">
 
-    <!-- HERO: LEFT DOSSIER + RIGHT ANIMATED BINARY GODFATHER & RED ROSE PORTRAIT -->
-    <section class="grid lg:grid-cols-12 gap-8 items-center border-b border-white/10 pb-10">
-      <!-- Left Info -->
-      <div class="lg:col-span-7 space-y-5">
-        <div class="inline-block px-3 py-1 border border-crimson/60 text-crimson text-[11px] tracking-[0.2em] uppercase">
-          OFFENSIVE SECURITY // VAPT // DIGITAL FORENSICS
+    <!-- HERO SECTION -->
+    <section class="grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-elevated border border-stroke font-mono text-xs text-steel">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald"></span>
+          <span>Available for VAPT Engagements & Remote Red-Team Roles</span>
         </div>
 
-        <h1 class="font-mafia text-4xl sm:text-6xl font-black text-white tracking-wider leading-tight uppercase">
-          Muhammad <br /><span class="text-crimson">Bilal</span> Butt
+        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-[1.1]">
+          Muhammad Bilal Butt
         </h1>
 
-        <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed max-w-xl">
-          Founder & CEO at <span class="text-white font-bold">IronFang Security</span> • Cybercrime Investigation (<span class="text-white font-bold">NCCIA Lahore</span>) • Ex-VAPT Intern (<span class="text-white font-bold">NCERT Pakistan</span> — Top 500 of 50,000+) • Post-Quantum Cryptography Researcher.
+        <p class="font-mono text-sm sm:text-base text-ash">
+          Founder & CEO at <span class="text-white font-semibold">IronFang Security</span> • Offensive Security Researcher & Penetration Tester
         </p>
 
-        <p class="text-xs text-zinc-500 max-w-lg leading-relaxed">
-          "We find the vulnerability before the adversary makes an offer your network can't refuse."
+        <p class="text-sm sm:text-base text-zinc-400 leading-relaxed max-w-2xl">
+          I identify, exploit, and remediate critical vulnerabilities across web applications, APIs, cloud infrastructure, and enterprise networks. Experienced in cybercrime investigation (<span class="text-zinc-200">NCCIA Lahore</span>), national vulnerability operations (<span class="text-zinc-200">NCERT Pakistan</span>), and post-quantum cryptographic auditing.
         </p>
 
-        <!-- Action Buttons -->
-        <div class="flex flex-wrap gap-3 pt-2 text-xs">
-          <a href="./cv.docx.docx" download="Muhammad_Bilal_Butt_CV.docx" class="px-6 py-3.5 bg-crimson hover:bg-red-700 text-white font-bold tracking-wider transition shadow-lg shadow-crimson/25">
-            [↓] DOWNLOAD_CV.DOCX
+        <div class="flex flex-wrap items-center gap-3 pt-2 font-mono text-xs">
+          <a href="./cv.docx.docx" download="Muhammad_Bilal_Butt_CV.docx" class="px-5 py-3 bg-white text-black font-bold rounded hover:bg-zinc-200 transition">
+            [↓] Download Resume (.DOCX)
           </a>
-          <button onclick="selectTab('terminal')" class="px-6 py-3.5 bg-black border border-white/25 hover:border-crimson text-white font-bold tracking-wider transition">
-            ACCESS_TERMINAL &gt;_
-          </button>
-          <a href="https://bilal-site-wine.vercel.app/" target="_blank" class="px-5 py-3.5 bg-black border border-white/15 hover:border-white text-zinc-300 transition">
-            IRONFANG PORTAL ↗
+          <a href="https://bilal-site-wine.vercel.app/" target="_blank" class="px-5 py-3 bg-surface border border-stroke hover:border-zinc-500 text-white rounded transition">
+            IronFang Security ↗
+          </a>
+          <a href="https://github.com/Mr-Skull-cyber" target="_blank" class="px-4 py-3 bg-surface border border-stroke hover:border-zinc-500 text-ash hover:text-white rounded transition">
+            GitHub ↗
+          </a>
+          <a href="https://www.linkedin.com/in/m-bilal-butt-b52bb02b0" target="_blank" class="px-4 py-3 bg-surface border border-stroke hover:border-zinc-500 text-ash hover:text-white rounded transition">
+            LinkedIn ↗
           </a>
         </div>
       </div>
 
-      <!-- Right Animated Binary Portrait Canvas -->
-      <div class="lg:col-span-5 flex flex-col items-center justify-center">
-        <div class="relative bg-black border border-white/10 p-2 rounded">
-          <canvas id="godfatherCanvas" width="340" height="390" class="block max-w-full"></canvas>
-          <div class="text-[10px] text-zinc-600 text-right pr-2 pt-1 tracking-widest">
-            NODE: LAHORE // BINARY_IDENTITY_HASH
+      <!-- RIGHT SIDE: SYSTEM ADVISORY CARD -->
+      <div class="lg:col-span-5">
+        <div class="sec-card rounded-lg overflow-hidden font-mono text-xs">
+          <div class="bg-elevated px-4 py-3 border-b border-stroke flex items-center justify-between text-ash">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-zinc-600"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-zinc-600"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-zinc-600"></span>
+              <span class="ml-1 text-zinc-400">operator_profile.json</span>
+            </div>
+            <span class="text-emerald">VERIFIED</span>
+          </div>
+          <div class="p-5 space-y-2.5 text-zinc-300 leading-relaxed">
+            <div><span class="text-zinc-500">"handle":</span> <span class="text-white">"Mr-Skull-cyber"</span>,</div>
+            <div><span class="text-zinc-500">"consultancy":</span> <span class="text-white">"IronFang Security"</span>,</div>
+            <div><span class="text-zinc-500">"base":</span> <span class="text-white">"Lahore, Pakistan (Global Remote)"</span>,</div>
+            <div><span class="text-zinc-500">"clearance_record":</span> [</div>
+            <div class="pl-4 text-zinc-400">"NCCIA Cybercrime Investigation",</div>
+            <div class="pl-4 text-zinc-400">"NCERT Pakistan VAPT (Top 500 / 50K+)"</div>
+            <div>],</div>
+            <div><span class="text-zinc-500">"focus":</span> [</div>
+            <div class="pl-4 text-emerald">"Web/API Pentesting",</div>
+            <div class="pl-4 text-emerald">"Digital Forensics & Malware RE",</div>
+            <div class="pl-4 text-emerald">"Post-Quantum Cryptography"</div>
+            <div>]</div>
+          </div>
+          <div class="grid grid-cols-3 border-t border-stroke bg-elevated/60 text-center py-3">
+            <div>
+              <div class="text-white font-bold text-sm">TOP 1%</div>
+              <div class="text-[10px] text-zinc-500">NCERT SELECTION</div>
+            </div>
+            <div class="border-x border-stroke">
+              <div class="text-white font-bold text-sm">OWASP</div>
+              <div class="text-[10px] text-zinc-500">METHODOLOGY</div>
+            </div>
+            <div>
+              <div class="text-white font-bold text-sm">PQC</div>
+              <div class="text-[10px] text-zinc-500">NIST ML-KEM/DSA</div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- NAVIGATION TABS -->
-    <nav class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-      <button id="t-ops" onclick="selectTab('ops')" class="tab-btn-active py-3 px-4 border border-white/15 font-bold tracking-wider text-left transition">
-        01 // OPERATIONS_&_CV
-      </button>
-      <button id="t-systems" onclick="selectTab('systems')" class="py-3 px-4 bg-panel border border-white/15 text-zinc-400 hover:text-white font-bold tracking-wider text-left transition">
-        02 // BLACK_OPS_CODE
-      </button>
-      <button id="t-certs" onclick="selectTab('certs')" class="py-3 px-4 bg-panel border border-white/15 text-zinc-400 hover:text-white font-bold tracking-wider text-left transition">
-        03 // CREDENTIALS_&_CTF
-      </button>
-      <button id="t-terminal" onclick="selectTab('terminal')" class="py-3 px-4 bg-panel border border-crimson/50 text-crimson hover:bg-crimson hover:text-white font-bold tracking-wider text-left transition">
-        04 // ROOT_SHELL &gt;_
-      </button>
-    </nav>
+    <!-- 01. OFFENSIVE SECURITY CAPABILITIES -->
+    <section id="services" class="space-y-6">
+      <div class="flex items-end justify-between border-b border-stroke pb-3">
+        <div>
+          <div class="font-mono text-xs text-ash">01 // CAPABILITIES</div>
+          <h2 class="text-2xl font-bold text-white mt-1">Penetration Testing & Security Services</h2>
+        </div>
+        <span class="hidden sm:inline font-mono text-xs text-zinc-500">PTES • OWASP TOP 10 • NIST</span>
+      </div>
 
-    <!-- TAB 1: OPERATIONS, EDUCATION & ARSENAL -->
-    <section id="view-ops" class="grid lg:grid-cols-12 gap-6">
-      <div class="lg:col-span-7 noir-box p-6 space-y-6">
-        <h2 class="font-mafia text-lg font-bold text-white tracking-widest border-b border-white/10 pb-2">
-          I. SYNDICATE & FIELD RECORD
-        </h2>
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="sec-card rounded-lg p-6 space-y-3">
+          <div class="font-mono text-xs text-zinc-500">SERVICE_01</div>
+          <h3 class="text-lg font-bold text-white">Web & API Penetration Testing</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">
+            Manual black-box and grey-box exploitation covering authentication bypass, IDOR, SSRF, SQLi, business logic flaws, and REST/GraphQL security with reproducible PoCs.
+          </p>
+        </div>
 
-        <div class="space-y-5 border-l border-crimson pl-5 ml-1">
-          <div class="relative">
-            <span class="w-2.5 h-2.5 bg-crimson absolute -left-[25px] top-1.5"></span>
-            <div class="flex flex-wrap justify-between text-xs">
-              <span class="text-white font-bold text-sm">Founder & CEO — IronFang Security</span>
-              <span class="text-crimson">2026 – PRESENT</span>
+        <div class="sec-card rounded-lg p-6 space-y-3">
+          <div class="font-mono text-xs text-zinc-500">SERVICE_02</div>
+          <h3 class="text-lg font-bold text-white">Network & Active Directory Audits</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">
+            Internal/external infrastructure enumeration, privilege escalation, lateral movement analysis, and misconfiguration remediation across Linux and Windows environments.
+          </p>
+        </div>
+
+        <div class="sec-card rounded-lg p-6 space-y-3">
+          <div class="font-mono text-xs text-zinc-500">SERVICE_03</div>
+          <h3 class="text-lg font-bold text-white">Digital Forensics & Malware Analysis</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">
+            Static and dynamic binary triage using Ghidra, x64dbg, and YARA rules, paired with packet forensics, mobile APK inspection, and OSINT threat attribution.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. EXPERIENCE & CREDENTIALS -->
+    <section id="experience" class="grid lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="border-b border-stroke pb-3">
+          <div class="font-mono text-xs text-ash">02 // FIELD RECORD</div>
+          <h2 class="text-2xl font-bold text-white mt-1">Experience & Education</h2>
+        </div>
+
+        <div class="space-y-4">
+          <div class="sec-card rounded-lg p-5 space-y-2">
+            <div class="flex flex-wrap justify-between items-center gap-2">
+              <h3 class="font-bold text-white text-base">Founder & CEO — IronFang Security</h3>
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded badge-grey">2026 – Present</span>
             </div>
-            <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">
-              Leading offensive security operations, web/API penetration testing, network audits, and executive remediation reporting.
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              Directing a specialized Vulnerability Assessment and Penetration Testing (VAPT) consultancy delivering full-scope security audits, executive risk scoring, and technical remediation reports.
             </p>
           </div>
 
-          <div class="relative">
-            <span class="w-2.5 h-2.5 bg-white absolute -left-[25px] top-1.5"></span>
-            <div class="flex flex-wrap justify-between text-xs">
-              <span class="text-white font-bold text-sm">Cybercrime Investigation — NCCIA Lahore</span>
-              <span class="text-zinc-400">2026</span>
+          <div class="sec-card rounded-lg p-5 space-y-2">
+            <div class="flex flex-wrap justify-between items-center gap-2">
+              <h3 class="font-bold text-white text-base">Cybercrime Investigation — NCCIA Lahore</h3>
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded badge-grey">2026</span>
             </div>
-            <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">
-              National Cyber Crime Investigation Agency. Completed a 6-month cybercrime investigation tenure with ongoing collaboration in digital forensics and OSINT.
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              National Cyber Crime Investigation Agency. Completed a 6-month cybercrime investigation tenure with ongoing operational involvement in digital forensics, OSINT tracking, and threat analysis.
             </p>
           </div>
 
-          <div class="relative">
-            <span class="w-2.5 h-2.5 bg-zinc-500 absolute -left-[25px] top-1.5"></span>
-            <div class="flex flex-wrap justify-between text-xs">
-              <span class="text-white font-bold text-sm">VAPT Intern — National CERT (NCERT Pakistan)</span>
-              <span class="text-zinc-400">JUL – AUG 2026</span>
+          <div class="sec-card rounded-lg p-5 space-y-2">
+            <div class="flex flex-wrap justify-between items-center gap-2">
+              <h3 class="font-bold text-white text-base">VAPT Intern — National CERT (NCERT Pakistan)</h3>
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded badge-grey">Jul – Aug 2026</span>
             </div>
-            <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">
-              Selected in the top 500 candidates from 50,000+ applicants nationwide for an 8-week Vulnerability Assessment & Penetration Testing deployment.
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              Selected among the top 500 candidates from over 50,000 applicants nationwide for an intensive 8-week Vulnerability Assessment and Penetration Testing program.
             </p>
           </div>
-        </div>
 
-        <div class="border border-white/10 bg-black p-4 text-xs flex flex-wrap justify-between items-center gap-2">
-          <div>
-            <div class="text-white font-bold">BS IN CYBERSECURITY // UMT LAHORE</div>
-            <div class="text-zinc-500 mt-0.5">School of Systems and Technology • Class of 2028</div>
-          </div>
-          <span class="px-2.5 py-1 border border-crimson text-crimson font-bold">VERIFIED</span>
-        </div>
-      </div>
-
-      <!-- Arsenal -->
-      <div class="lg:col-span-5 noir-box p-6 space-y-5 text-xs">
-        <h2 class="font-mafia text-lg font-bold text-crimson tracking-widest border-b border-white/10 pb-2">
-          II. TECHNICAL ARSENAL
-        </h2>
-
-        <div class="space-y-2">
-          <div class="text-white font-bold">[01] OFFENSIVE & VAPT</div>
-          <div class="flex flex-wrap gap-1.5 text-zinc-300">
-            <span class="px-2.5 py-1 bg-black border border-crimson/50 text-white">Burp Suite</span>
-            <span class="px-2.5 py-1 bg-black border border-crimson/50 text-white">Metasploit</span>
-            <span class="px-2.5 py-1 bg-black border border-white/15">Nmap / NSC</span>
-            <span class="px-2.5 py-1 bg-black border border-white/15">SQLMap</span>
-            <span class="px-2.5 py-1 bg-black border border-white/15">Nuclei</span>
-            <span class="px-2.5 py-1 bg-black border border-white/15">Impacket</span>
-            <span class="px-2.5 py-1 bg-black border border-white/15">CrackMapExec</span>
-            <span class="px-2.5 py-1 bg-black border border-white/15">ffuf</span>
-          </div>
-        </div>
-
-        <div class="space-y-2">
-          <div class="text-white font-bold">[02] MALWARE, MOBILE & FORENSICS</div>
-          <div class="flex flex-wrap gap-1.5 text-zinc-300">
-            <span class="px-2.5 py-1 bg-black border border-white/30 text-white">Ghidra</span>
-            <span class="px-2.5 py-1 bg-black border border-white/30 text-white">x64dbg</span>
-            <span class="px-2.5 py-1 bg-black border border-white/15">IDA Free</span>
-            <span class="px-2.5 py-1 bg-black border border-white/15">YARA</span>
-            <span class="px-2.5 py-1 bg-black border border-white/15">Frida</span>
-            <span class="px-2.5 py-1 bg-black border border-white/15">MobSF / JADX</span>
-            <span class="px-2.5 py-1 bg-black border border-white/15">Wireshark</span>
-          </div>
-        </div>
-
-        <div class="space-y-2">
-          <div class="text-white font-bold">[03] CODE, OSINT & RECON</div>
-          <div class="flex flex-wrap gap-1.5 text-zinc-300">
-            <span class="px-2.5 py-1 bg-black border border-crimson/50 text-white font-bold">Python</span>
-            <span class="px-2.5 py-1 bg-black border border-crimson/50 text-white font-bold">C++</span>
-            <span class="px-2.5 py-1 bg-black border border-white/15">Kali Linux</span>
-            <span class="px-2.5 py-1 bg-black border border-white/15">Amass / Shodan</span>
-            <span class="px-2.5 py-1 bg-black border border-white/15">Maltego</span>
-            <span class="px-2.5 py-1 bg-black border border-white/15">ScoutSuite</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 2: PROJECTS -->
-    <section id="view-systems" class="hidden grid md:grid-cols-3 gap-6">
-      <div class="noir-box p-6 flex flex-col justify-between space-y-4">
-        <div class="space-y-3">
-          <div class="text-xs text-crimson font-bold">01 // POST-QUANTUM CRYPTO</div>
-          <h3 class="font-mafia text-xl font-bold text-white">QuantumShield</h3>
-          <p class="text-xs text-zinc-400 leading-relaxed">
-            Post-Quantum Cryptography Vulnerability Scanner & Migration Framework integrated with IronFang Security. Audits TLS endpoints and repositories for RSA/ECC exposure, generates CycloneDX CBOMs, and benchmarks NIST ML-KEM / ML-DSA upgrades.
-          </p>
-        </div>
-        <div class="text-[11px] text-zinc-500 pt-3 border-t border-white/10">
-          PYTHON • FASTAPI • LIBOQS • CYCLONEDX
-        </div>
-      </div>
-
-      <div class="noir-box p-6 flex flex-col justify-between space-y-4">
-        <div class="space-y-3">
-          <div class="text-xs text-crimson font-bold">02 // COVERT STEGANOGRAPHY</div>
-          <h3 class="font-mafia text-xl font-bold text-white">PhantomVault</h3>
-          <p class="text-xs text-zinc-400 leading-relaxed">
-            2-in-1 Multi-Layer Cipher & PNG LSB Steganography Secure Messenger. Chains Playfair + Vigenère ciphers inside AES-256-GCM authenticated encryption and embeds payloads invisibly into lossless PNG pixels with tamper verification.
-          </p>
-        </div>
-        <div class="text-[11px] text-zinc-500 pt-3 border-t border-white/10">
-          PYTHON • STREAMLIT • AES-256-GCM • LSB
-        </div>
-      </div>
-
-      <div class="noir-box p-6 flex flex-col justify-between space-y-4">
-        <div class="space-y-3">
-          <div class="text-xs text-crimson font-bold">03 // C++ DATA STRUCTURES</div>
-          <h3 class="font-mafia text-xl font-bold text-white">Hospital Triage Core</h3>
-          <p class="text-xs text-zinc-400 leading-relaxed">
-            Console-based Hospital Management System engineered from scratch in C++ using custom pointer-driven Linked Lists, Priority Queues, and Stacks for patient scheduling and emergency routing.
-          </p>
-        </div>
-        <div class="text-[11px] text-zinc-500 pt-3 border-t border-white/10">
-          C++ • LINKED LISTS • QUEUES • STACKS
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 3: CREDENTIALS & CTF -->
-    <section id="view-certs" class="hidden grid md:grid-cols-2 gap-6 text-xs">
-      <div class="noir-box p-6 space-y-4">
-        <h3 class="font-mafia text-base font-bold text-white tracking-widest">// VERIFIED CLEARANCES</h3>
-        <div class="space-y-3">
-          <div class="p-3.5 bg-black border border-white/10">
-            <div class="text-white font-bold text-sm">Google Cybersecurity Specialization</div>
-            <div class="text-zinc-400 mt-1">Coursera Verified • Network Defense, Linux, SQL, Python & SIEM</div>
-          </div>
-          <div class="p-3.5 bg-black border border-white/10">
-            <div class="text-white font-bold text-sm">National CERT (NCERT Pakistan) VAPT</div>
-            <div class="text-zinc-400 mt-1">Certified 8-Week VAPT Internship (Top 500 / 50,000+)</div>
-          </div>
-          <div class="p-3.5 bg-black border border-white/10">
-            <div class="text-white font-bold text-sm">Nokia Innovation Workshop 2026</div>
-            <div class="text-zinc-400 mt-1">Telecom & Next-Gen Infrastructure Security</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="noir-box p-6 space-y-4">
-        <h3 class="font-mafia text-base font-bold text-crimson tracking-widest">// CTF & COMPETITION LOG</h3>
-        <div class="space-y-3">
-          <div class="p-3.5 bg-black border border-crimson/50">
-            <div class="flex justify-between">
-              <span class="text-white font-bold text-sm">Black October 2026 Cybersecurity Crisis</span>
-              <span class="text-crimson font-bold">VERIFIED</span>
+          <div class="sec-card rounded-lg p-5 flex flex-wrap justify-between items-center gap-2">
+            <div>
+              <h3 class="font-bold text-white text-sm">BS in Cybersecurity — University of Management and Technology (UMT)</h3>
+              <p class="text-xs text-zinc-400 mt-1">School of Systems and Technology, Lahore • Expected Graduation: Feb 2028</p>
             </div>
-            <div class="text-zinc-400 mt-1">Cyber Community Pakistan • Nov 2026</div>
-            <div class="text-white mt-1">CREDENTIAL_ID: CCP-CERT-2026-11169</div>
+            <span class="font-mono text-xs text-ash">Lahore, PK</span>
           </div>
-          <div class="p-3.5 bg-black border border-white/10">
-            <div class="text-white font-bold text-sm">Techverse Chapter 2 — Cyber Hackathon CTF</div>
-            <div class="text-zinc-400 mt-1">Web Exploitation, Log Forensics, Network Protocols & Crypto</div>
+        </div>
+      </div>
+
+      <!-- CERTIFICATIONS & CTFS -->
+      <div class="lg:col-span-5 space-y-6">
+        <div class="border-b border-stroke pb-3">
+          <div class="font-mono text-xs text-ash">VERIFICATIONS</div>
+          <h2 class="text-2xl font-bold text-white mt-1">Certifications & CTFs</h2>
+        </div>
+
+        <div class="space-y-3 font-mono text-xs">
+          <div class="sec-card rounded-lg p-4 space-y-1">
+            <div class="text-white font-bold text-sm font-sans">Google Cybersecurity Specialization</div>
+            <div class="text-zinc-400">Coursera Verified • Network Defense, Linux, SQL, Python & SIEM</div>
           </div>
-          <div class="p-3.5 bg-black border border-white/10">
-            <div class="text-white font-bold text-sm">Bugcrowd Security Researcher</div>
-            <div class="text-zinc-400 mt-1">Independent Vulnerability Disclosure & Bug Bounty</div>
+
+          <div class="sec-card rounded-lg p-4 space-y-1">
+            <div class="text-white font-bold text-sm font-sans">National CERT (NCERT Pakistan) VAPT</div>
+            <div class="text-zinc-400">Certified 8-Week Offensive Security & VAPT Internship</div>
+          </div>
+
+          <div class="sec-card rounded-lg p-4 space-y-1">
+            <div class="flex justify-between items-center">
+              <span class="text-white font-bold text-sm font-sans">Black October 2026 Cybersecurity Crisis</span>
+              <span class="text-emerald">VERIFIED</span>
+            </div>
+            <div class="text-zinc-400">Cyber Community Pakistan • ID: CCP-CERT-2026-11169</div>
+          </div>
+
+          <div class="sec-card rounded-lg p-4 space-y-1">
+            <div class="text-white font-bold text-sm font-sans">Techverse Chapter 2 — Cyber Hackathon CTF</div>
+            <div class="text-zinc-400">Web Exploitation, Log Forensics, Network Protocols & Cryptography</div>
+          </div>
+
+          <div class="sec-card rounded-lg p-4 space-y-1">
+            <div class="text-white font-bold text-sm font-sans">Nokia Innovation Workshop 2026 & Bugcrowd</div>
+            <div class="text-zinc-400">Telecom Security Workshop • Independent Bug Bounty Researcher</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 4: INTERACTIVE CLI SHELL -->
-    <section id="view-terminal" class="hidden">
-      <div class="noir-box overflow-hidden text-xs sm:text-sm">
-        <div class="bg-zinc-950 px-4 py-3 border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
-          <span class="text-zinc-400">root@ironfang-syndicate:~#</span>
+    <!-- 03. SECURITY ENGINEERING & PROJECTS -->
+    <section id="projects" class="space-y-6">
+      <div class="flex items-end justify-between border-b border-stroke pb-3">
+        <div>
+          <div class="font-mono text-xs text-ash">03 // ENGINEERING</div>
+          <h2 class="text-2xl font-bold text-white mt-1">Security Tools & Research Projects</h2>
+        </div>
+        <a href="https://github.com/Mr-Skull-cyber" target="_blank" class="font-mono text-xs text-ash hover:text-white transition">View GitHub ↗</a>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="sec-card rounded-lg p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex justify-between items-center font-mono text-xs text-zinc-500">
+              <span>01 // POST-QUANTUM</span>
+              <span class="text-emerald">ACTIVE</span>
+            </div>
+            <h3 class="text-xl font-bold text-white">QuantumShield</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              Post-Quantum Cryptography (PQC) Migration & Vulnerability Scanner integrated with IronFang Security. Audits TLS endpoints and codebases for quantum-vulnerable RSA/ECC keys, generates CycloneDX CBOMs, and benchmarks NIST ML-KEM / ML-DSA upgrades.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 font-mono text-[11px] pt-3 border-t border-stroke">
+            <span class="px-2 py-0.5 rounded badge-grey">Python</span>
+            <span class="px-2 py-0.5 rounded badge-grey">FastAPI</span>
+            <span class="px-2 py-0.5 rounded badge-grey">liboqs</span>
+            <span class="px-2 py-0.5 rounded badge-grey">CycloneDX</span>
+          </div>
+        </div>
+
+        <div class="sec-card rounded-lg p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex justify-between items-center font-mono text-xs text-zinc-500">
+              <span>02 // CRYPTOGRAPHY</span>
+              <span>INFOSEC</span>
+            </div>
+            <h3 class="text-xl font-bold text-white">PhantomVault</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              2-in-1 Multi-Layer Cipher & PNG LSB Steganography Secure Messenger. Chains Playfair + Vigenère ciphers with AES-256-GCM authenticated encryption and embeds encrypted payloads inside lossless PNG pixels with SHA-256 integrity tamper detection.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 font-mono text-[11px] pt-3 border-t border-stroke">
+            <span class="px-2 py-0.5 rounded badge-grey">Python</span>
+            <span class="px-2 py-0.5 rounded badge-grey">Streamlit</span>
+            <span class="px-2 py-0.5 rounded badge-grey">AES-256-GCM</span>
+            <span class="px-2 py-0.5 rounded badge-grey">PNG LSB</span>
+          </div>
+        </div>
+
+        <div class="sec-card rounded-lg p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex justify-between items-center font-mono text-xs text-zinc-500">
+              <span>03 // SYSTEMS C++</span>
+              <span>DSA</span>
+            </div>
+            <h3 class="text-xl font-bold text-white">Hospital Management Engine</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              High-speed console Hospital Management System engineered from scratch in C++ utilizing custom pointer-driven Linked Lists, Priority Queues, and Stacks for patient intake, emergency triage, and record retrieval.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 font-mono text-[11px] pt-3 border-t border-stroke">
+            <span class="px-2 py-0.5 rounded badge-grey">C++</span>
+            <span class="px-2 py-0.5 rounded badge-grey">Linked Lists</span>
+            <span class="px-2 py-0.5 rounded badge-grey">Queues</span>
+            <span class="px-2 py-0.5 rounded badge-grey">Stacks</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. TECHNICAL ARSENAL -->
+    <section id="arsenal" class="space-y-6">
+      <div class="border-b border-stroke pb-3">
+        <div class="font-mono text-xs text-ash">04 // TOOLCHAIN</div>
+        <h2 class="text-2xl font-bold text-white mt-1">Offensive & Defensive Arsenal</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-5 font-mono text-xs">
+        <div class="sec-card rounded-lg p-5 space-y-3">
+          <div class="text-white font-bold">WEB, NETWORK & EXPLOITATION</div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded badge-grey">Burp Suite</span>
+            <span class="px-2.5 py-1 rounded badge-grey">Metasploit</span>
+            <span class="px-2.5 py-1 rounded badge-grey">Nmap / NSC</span>
+            <span class="px-2.5 py-1 rounded badge-grey">SQLMap</span>
+            <span class="px-2.5 py-1 rounded badge-grey">Nuclei</span>
+            <span class="px-2.5 py-1 rounded badge-grey">Nessus / Qualys</span>
+            <span class="px-2.5 py-1 rounded badge-grey">Impacket</span>
+            <span class="px-2.5 py-1 rounded badge-grey">CrackMapExec</span>
+            <span class="px-2.5 py-1 rounded badge-grey">Responder</span>
+            <span class="px-2.5 py-1 rounded badge-grey">ffuf / Gobuster</span>
+            <span class="px-2.5 py-1 rounded badge-grey">Nikto</span>
+            <span class="px-2.5 py-1 rounded badge-grey">Aircrack-ng</span>
+          </div>
+        </div>
+
+        <div class="sec-card rounded-lg p-5 space-y-3">
+          <div class="text-white font-bold">MALWARE RE, MOBILE & FORENSICS</div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded badge-grey">Ghidra</span>
+            <span class="px-2.5 py-1 rounded badge-grey">x64dbg</span>
+            <span class="px-2.5 py-1 rounded badge-grey">IDA Free</span>
+            <span class="px-2.5 py-1 rounded badge-grey">Cutter</span>
+            <span class="px-2.5 py-1 rounded badge-grey">PEStudio</span>
+            <span class="px-2.5 py-1 rounded badge-grey">YARA</span>
+            <span class="px-2.5 py-1 rounded badge-grey">Frida</span>
+            <span class="px-2.5 py-1 rounded badge-grey">Objection</span>
+            <span class="px-2.5 py-1 rounded badge-grey">MobSF</span>
+            <span class="px-2.5 py-1 rounded badge-grey">JADX / APKTool</span>
+            <span class="px-2.5 py-1 rounded badge-grey">Wireshark</span>
+          </div>
+        </div>
+
+        <div class="sec-card rounded-lg p-5 space-y-3">
+          <div class="text-white font-bold">OSINT, CLOUD & LANGUAGES</div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded badge-grey text-white font-bold">Python</span>
+            <span class="px-2.5 py-1 rounded badge-grey text-white font-bold">C++</span>
+            <span class="px-2.5 py-1 rounded badge-grey">Kali Linux</span>
+            <span class="px-2.5 py-1 rounded badge-grey">Amass / Subfinder</span>
+            <span class="px-2.5 py-1 rounded badge-grey">Shodan</span>
+            <span class="px-2.5 py-1 rounded badge-grey">Maltego</span>
+            <span class="px-2.5 py-1 rounded badge-grey">theHarvester</span>
+            <span class="px-2.5 py-1 rounded badge-grey">ScoutSuite</span>
+            <span class="px-2.5 py-1 rounded badge-grey">Prowler / Trivy</span>
+            <span class="px-2.5 py-1 rounded badge-grey">CloudFox</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. INTERACTIVE PENTESTER TERMINAL -->
+    <section id="terminal" class="space-y-6">
+      <div class="border-b border-stroke pb-3">
+        <div class="font-mono text-xs text-ash">05 // INTERACTIVE CONSOLE</div>
+        <h2 class="text-2xl font-bold text-white mt-1">Security Shell</h2>
+      </div>
+
+      <div class="sec-card rounded-lg overflow-hidden font-mono text-xs sm:text-sm">
+        <div class="bg-elevated px-4 py-3 border-b border-stroke flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 text-zinc-400">
+            <span class="w-2.5 h-2.5 rounded-full bg-zinc-600"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-zinc-600"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-zinc-600"></span>
+            <span class="ml-1">bilal@ironfang-sec:~#</span>
+          </div>
           <div class="flex flex-wrap gap-1.5 text-[11px]">
-            <button onclick="runShell('whoami')" class="px-2.5 py-1 bg-crimson text-white font-bold">whoami</button>
-            <button onclick="runShell('ops')" class="px-2.5 py-1 bg-white/10 text-white hover:bg-white/20">ops</button>
-            <button onclick="runShell('arsenal')" class="px-2.5 py-1 bg-white/10 text-white hover:bg-white/20">arsenal</button>
-            <button onclick="runShell('certs')" class="px-2.5 py-1 bg-white/10 text-white hover:bg-white/20">certs</button>
-            <a href="./cv.docx.docx" download="Muhammad_Bilal_Butt_CV.docx" class="px-2.5 py-1 border border-crimson text-crimson hover:bg-crimson hover:text-white">download_cv</a>
-            <button onclick="runShell('clear')" class="px-2.5 py-1 text-zinc-500">clear</button>
+            <button onclick="runCmd('whoami')" class="px-2.5 py-1 rounded badge-grey hover:border-zinc-400">whoami</button>
+            <button onclick="runCmd('experience')" class="px-2.5 py-1 rounded badge-grey hover:border-zinc-400">experience</button>
+            <button onclick="runCmd('projects')" class="px-2.5 py-1 rounded badge-grey hover:border-zinc-400">projects</button>
+            <button onclick="runCmd('tools')" class="px-2.5 py-1 rounded badge-grey hover:border-zinc-400">tools</button>
+            <a href="./cv.docx.docx" download="Muhammad_Bilal_Butt_CV.docx" class="px-2.5 py-1 rounded bg-white text-black font-bold hover:bg-zinc-200">download_cv</a>
+            <button onclick="runCmd('clear')" class="px-2.5 py-1 rounded text-zinc-500 hover:text-white">clear</button>
           </div>
         </div>
-        <div id="shellLog" class="p-5 h-72 overflow-y-auto space-y-2 text-zinc-300 bg-black">
-          <div class="text-white">[+] Encrypted session established with IronFang Root Node.</div>
-          <div class="text-zinc-500">Type <span class="text-crimson font-bold">help</span> or click any command above.</div>
+
+        <div id="termOutput" class="p-5 h-64 overflow-y-auto space-y-2 text-zinc-300 bg-void">
+          <div class="text-zinc-500">IronFang Security Shell v2.6 — Type <span class="text-white font-bold">help</span> or click a command above.</div>
         </div>
-        <div class="px-5 py-3 bg-black border-t border-white/10 flex items-center gap-2">
-          <span class="text-crimson font-bold">don@ironfang:~#</span>
-          <input id="shellInput" type="text" autocomplete="off" placeholder="Enter command (help, whoami, ops, arsenal, certs, clear)..." class="bg-transparent outline-none text-white w-full" />
+
+        <div class="px-5 py-3 bg-surface border-t border-stroke flex items-center gap-2">
+          <span class="text-emerald font-bold">bilal@ironfang:~#</span>
+          <input id="termInput" type="text" autocomplete="off" placeholder="help, whoami, experience, projects, tools, clear..." class="bg-transparent outline-none text-white w-full" />
         </div>
       </div>
     </section>
 
   </main>
 
+  <!-- FOOTER -->
+  <footer class="border-t border-stroke bg-surface/60 mt-12">
+    <div class="max-w-6xl mx-auto px-5 py-8 flex flex-wrap items-center justify-between gap-4 font-mono text-xs text-zinc-500">
+      <div>© 2026 Muhammad Bilal Butt • IronFang Security</div>
+      <div class="flex items-center gap-5">
+        <a href="https://bilal-site-wine.vercel.app/" target="_blank" class="hover:text-white transition">IronFang Agency</a>
+        <a href="https://github.com/Mr-Skull-cyber" target="_blank" class="hover:text-white transition">GitHub</a>
+        <a href="https://www.linkedin.com/in/m-bilal-butt-b52bb02b0" target="_blank" class="hover:text-white transition">LinkedIn</a>
+        <a href="./cv.docx.docx" download="Muhammad_Bilal_Butt_CV.docx" class="text-zinc-300 hover:text-white transition">CV ↓</a>
+      </div>
+    </div>
+  </footer>
+
   <script>
-    // Animated Binary Godfather + Red Rose ASCII Portrait (Matches Reference Template)
-    const canvas = document.getElementById('godfatherCanvas');
-    const ctx = canvas.getContext('2d');
+    const out = document.getElementById('termOutput');
+    const inp = document.getElementById('termInput');
 
-    // Silhouette grid (0 = black, 1 = white binary face/tuxedo, 2 = blood-red binary rose)
-    const art = [
-      "0000000000011111111100000000000000",
-      "0000000001111111111111000000000000",
-      "0000000011111111111111100000000000",
-      "0000000111111111111111110000000000",
-      "0000001111111111111111111000000000",
-      "0000001111111111111111111000000000",
-      "0000001111111111111111111000000000",
-      "0000001100000111110000011000000000",
-      "0000001100000011100000011000000000",
-      "0000001110000111110000111000000000",
-      "0000000111111111111111110000000000",
-      "0000000111111100011111110000000000",
-      "0000000011111111111111100000000000",
-      "0000000011110000000111100000000000",
-      "0000000001111111111111000000000000",
-      "0000000000111111111110000000000000",
-      "0000000000011111111100000000000000",
-      "0000000000001111111000000000000000",
-      "0000000000000000000000000000000000",
-      "0000000000111000001110000000000000",
-      "0000000001111101011111000002220000",
-      "0000000011111111111111100022222000",
-      "0000000011111111111111100022222000",
-      "0000000001111111111111000002220000",
-      "0000000001111111111111000000200000",
-      "0000000000111111111110000000200000",
-      "0000000000111111111110000000200000",
-      "0000000000011111111100000000000000",
-      "0000000000011111111100000000000000",
-      "0000000000001111111000000000000000"
-    ];
-
-    function renderGodfather() {
-      ctx.fillStyle = '#000000';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.font = 'bold 11px "JetBrains Mono", monospace';
-      const cellW = 10;
-      const cellH = 12.5;
-
-      for (let r = 0; r < art.length; r++) {
-        for (let col = 0; col < art[r].length; col++) {
-          const val = art[r][col];
-          if (val === '0') continue;
-          const bit = Math.random() > 0.5 ? '1' : '0';
-          if (val === '1') {
-            ctx.fillStyle = Math.random() > 0.15 ? '#FFFFFF' : '#71717A';
-          } else if (val === '2') {
-            ctx.fillStyle = Math.random() > 0.2 ? '#DC2626' : '#991B1B';
-          }
-          ctx.fillText(bit, col * cellW + 10, r * cellH + 16);
-        }
-      }
-    }
-    renderGodfather();
-    setInterval(renderGodfather, 160);
-
-    // Tab Navigation
-    function selectTab(tab) {
-      ['ops', 'systems', 'certs', 'terminal'].forEach(t => {
-        document.getElementById('view-' + t).classList.add('hidden');
-        const btn = document.getElementById('t-' + t);
-        btn.classList.remove('tab-btn-active');
-        btn.classList.add('bg-panel', 'text-zinc-400');
-      });
-      document.getElementById('view-' + tab).classList.remove('hidden');
-      const active = document.getElementById('t-' + tab);
-      active.classList.remove('bg-panel', 'text-zinc-400');
-      active.classList.add('tab-btn-active');
-    }
-
-    // CLI Terminal
-    const shellLog = document.getElementById('shellLog');
-    const shellInput = document.getElementById('shellInput');
-    const cmds = {
-      help: `Commands: <span class="text-crimson">whoami</span> | <span class="text-crimson">ops</span> | <span class="text-crimson">arsenal</span> | <span class="text-crimson">certs</span> | <span class="text-crimson">clear</span>`,
-      whoami: `MUHAMMAD BILAL BUTT // Founder & CEO @ IronFang Security.
-Offensive Security Researcher, Cybercrime Investigator (NCCIA Lahore), and Post-Quantum Cryptography Architect.`,
-      ops: `[01] IronFang Security — Founder & CEO (VAPT Consultancy)
-[02] NCCIA Lahore — Cybercrime Investigation & Digital Forensics
-[03] National CERT (NCERT Pakistan) — VAPT Intern (Top 500 of 50,000+)`,
-      arsenal: `VAPT: Burp Suite, Metasploit, Nmap, SQLMap, Nuclei, Impacket, CrackMapExec
-RE/MALWARE: Ghidra, x64dbg, IDA Free, YARA, Frida, MobSF, JADX, Wireshark
-DEV: Python, C++ | OS: Kali Linux`,
-      certs: `• Google Cybersecurity Specialization
-• National CERT (NCERT Pakistan) VAPT Internship
-• Black October 2026 Cybersecurity Crisis (ID: CCP-CERT-2026-11169)
-• Techverse Chapter 2 Cyber Hackathon CTF & Nokia Innovation Workshop 2026`
+    const responses = {
+      help: `Available commands:
+  <span class="text-white font-bold">whoami</span>      - Operator summary & credentials
+  <span class="text-white font-bold">experience</span>  - IronFang Security, NCCIA Lahore & NCERT Pakistan
+  <span class="text-white font-bold">projects</span>    - QuantumShield, PhantomVault & C++ Hospital Engine
+  <span class="text-white font-bold">tools</span>       - Offensive security, RE & cloud toolchain
+  <span class="text-white font-bold">clear</span>       - Clear terminal output`,
+      whoami: `Muhammad Bilal Butt | Founder & CEO at IronFang Security
+Offensive Security Researcher, Penetration Tester & Cybercrime Investigator (NCCIA Lahore).`,
+      experience: `[1] Founder & CEO — IronFang Security (VAPT Consultancy)
+[2] Cybercrime Investigation — NCCIA Lahore (6-Month Tenure + Ongoing Collaboration)
+[3] VAPT Intern — National CERT / NCERT Pakistan (Selected Top 500 of 50,000+)`,
+      projects: `[1] QuantumShield — Post-Quantum Cryptography Vulnerability Scanner & Migration Engine
+[2] PhantomVault  — Multi-Layer Cipher (Playfair + Vigenère + AES-256-GCM) & PNG LSB Steganography
+[3] Hospital Management Engine — C++ Linked Lists, Queues & Stacks Architecture`,
+      tools: `VAPT: Burp Suite, Metasploit, Nmap, SQLMap, Nuclei, Nessus, Impacket, CrackMapExec, ffuf
+RE/Forensics: Ghidra, x64dbg, IDA Free, YARA, Frida, MobSF, JADX, Wireshark
+Code/Cloud: Python, C++, Kali Linux, Amass, Shodan, ScoutSuite, Prowler, Trivy`
     };
 
-    function runShell(raw) {
-      const c = raw.trim().toLowerCase();
-      if (!c) return;
+    function runCmd(raw) {
+      const cmd = raw.trim().toLowerCase();
+      if (!cmd) return;
       const line = document.createElement('div');
-      line.innerHTML = `<span class="text-crimson font-bold">don@ironfang:~#</span> <span class="text-white">${c}</span>`;
-      shellLog.appendChild(line);
-      if (c === 'clear') { shellLog.innerHTML = ''; return; }
-      const out = document.createElement('div');
-      out.className = 'whitespace-pre-wrap text-zinc-300 pb-2';
-      out.innerHTML = cmds[c] || `<span class="text-crimson">Unknown command '${c}'. Type 'help'.</span>`;
-      shellLog.appendChild(out);
-      shellLog.scrollTop = shellLog.scrollHeight;
+      line.innerHTML = `<span class="text-emerald font-bold">bilal@ironfang:~#</span> <span class="text-white">${cmd}</span>`;
+      out.appendChild(line);
+
+      if (cmd === 'clear') {
+        out.innerHTML = '';
+        return;
+      }
+
+      const res = document.createElement('div');
+      res.className = 'whitespace-pre-wrap text-zinc-400 pb-2';
+      res.innerHTML = responses[cmd] || `Command not found: '${cmd}'. Type <span class="text-white">help</span> for available commands.`;
+      out.appendChild(res);
+      out.scrollTop = out.scrollHeight;
     }
 
-    shellInput.addEventListener('keydown', e => {
+    inp.addEventListener('keydown', e => {
       if (e.key === 'Enter') {
-        runShell(shellInput.value);
-        shellInput.value = '';
+        runCmd(inp.value);
+        inp.value = '';
       }
     });
   </script>
